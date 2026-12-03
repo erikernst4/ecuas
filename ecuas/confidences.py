@@ -79,7 +79,7 @@ class ConfidenceBrierScore(MeanSquaredError, Metric):
         mse = super().compute()
         if self.normalize:
             corr_prior = self.sum_corr / self.count
-            mse_prior = corr_prior * (1 - corr_prior) / 2
+            mse_prior = corr_prior * (1 - corr_prior)
             mse = mse / mse_prior
         return mse
 
